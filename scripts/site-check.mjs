@@ -5,9 +5,9 @@ const root = path.resolve("website/dist");
 const html = await fs.readFile(path.join(root, "index.html"), "utf8");
 const css = await fs.readFile(path.join(root, "styles.css"), "utf8");
 const js = await fs.readFile(path.join(root, "app.js"), "utf8");
-const references = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(
-  (x) => x[1],
-);
+const references = [
+  ...html.matchAll(/(?:src|href|poster|data-wide|data-vertical)="([^"#]+)"/g),
+].map((x) => x[1]);
 references.push(
   ...[...css.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)].map((x) => x[1]),
 );
@@ -28,7 +28,7 @@ assert.ok(css.includes("prefers-reduced-motion"));
 assert.ok(!html.includes("localhost"));
 assert.ok(!html.includes("TODO"));
 assert.ok(
-  (await fs.stat(path.join(root, "assets/wrkcord-trailer.mp4"))).size > 1000000,
+  (await fs.stat(path.join(root, "assets/wrkcord-demo-v2.mp4"))).size > 1000000,
 );
 console.log(
   `Site check passed: ${new Set(references).size} asset/link references, anchors, local assets, and video present.`,

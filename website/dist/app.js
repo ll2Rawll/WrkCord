@@ -79,6 +79,11 @@ let returnFocus;
 document.querySelectorAll(".watch-film").forEach((button) =>
   button.addEventListener("click", () => {
     returnFocus = button;
+    const source = matchMedia("(max-width: 720px)").matches
+      ? video.dataset.vertical
+      : video.dataset.wide;
+    if (video.currentSrc !== new URL(source, location.href).href)
+      video.src = source;
     dialog.showModal();
     document.body.style.overflow = "hidden";
     video.play().catch(() => {});

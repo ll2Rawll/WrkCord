@@ -14,3 +14,5 @@ Validation: 26 backend integration tests and TypeScript checks pass; the existin
 
 Website: https://ll2Rawll.github.io/WrkCord/
 Setup: https://github.com/ll2Rawll/WrkCord#quick-start
+
+The revised feature film follows Orbit Timer through local pairing, a real code fix, three passing project tests, a Git commit, a second participant’s live edits, and copying code / opening a read-only snapshot. Both films are recut with close-ups; phones use the vertical edition on the website.

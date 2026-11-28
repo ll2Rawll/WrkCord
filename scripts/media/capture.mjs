@@ -1,87 +1,173 @@
-import { chromium } from "@playwright/test";
-import * as fs from "node:fs/promises";
+/** Capture a complete, verified workflow for the feature-demo trailer. */
+import { chromium, expect } from "@playwright/test";
+import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createCompanion } from "../../apps/companion/server.mjs";
 import { createRelay } from "../../apps/relay/server.mjs";
-
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), "wrkcord-film-"));
-const project = path.join(directory, "orbit-studio");
-await fs.mkdir(path.join(project, "src"), { recursive: true });
-await fs.mkdir(path.join(project, "tests"));
-const source = `/**\n * Orbit Studio · a little room for big ideas.\n * Live presence, shared files, and a place to build together.\n */\n\nexport type Collaborator = {\n  id: string;\n  name: string;\n  role: "editor" | "reviewer";\n};\n\nexport class Workspace {\n  private members = new Map<string, Collaborator>();\n\n  constructor(readonly name: string) {}\n\n  join(person: Collaborator) {\n    this.members.set(person.id, person);\n    return this.presence;\n  }\n\n  get presence() {\n    return [...this.members.values()];\n  }\n}\n\nconst studio = new Workspace("Make something remarkable");\nstudio.join({ id: "you", name: "You", role: "editor" });\n`;
-await fs.writeFile(path.join(project, "src", "workspace.ts"), source);
+const out = "media/work/demo";
+await fs.mkdir(`${out}/raw`, { recursive: true });
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), "wrkcord-demo-")),
+  project = path.join(directory, "orbit-timer");
+await fs.mkdir(`${project}/src`, { recursive: true });
+await fs.mkdir(`${project}/tests`);
+const source = [
+  "// Orbit Timer — a shared focus timer.",
+  "",
+  "export function formatTime(seconds) {",
+  "  const minutes = Math.round(seconds / 60);",
+  "  const remainder = seconds % 60;",
+  '  return `${minutes}:${String(remainder).padStart(2, "0")}`;',
+  "}",
+  "",
+  "export const TEAM_LIMIT = 4;",
+  "",
+].join("\n");
+await fs.writeFile(`${project}/src/timer.js`, source);
 await fs.writeFile(
-  path.join(project, "src", "presence.ts"),
-  'export const session = { name: "Orbit Studio", connected: true };\n',
-);
-await fs.writeFile(
-  path.join(project, "README.md"),
-  "# Orbit Studio\n\nA demonstration project for the WrkCord launch film.\n",
-);
-await fs.writeFile(
-  path.join(project, "package.json"),
+  `${project}/package.json`,
   JSON.stringify(
     {
-      name: "orbit-studio",
+      name: "orbit-timer",
+      type: "module",
       private: true,
-      scripts: { test: "node --test tests/session.test.mjs" },
+      scripts: { test: "node --test --test-reporter=spec tests/timer.test.js" },
     },
     null,
     2,
   ),
 );
 await fs.writeFile(
-  path.join(project, "tests", "session.test.mjs"),
-  `import test from 'node:test';\nimport assert from 'node:assert/strict';\ntest('A shared idea becomes a workspace', () => assert.equal('orbit'.length, 5));\ntest('Everyone has a place in the session', () => assert.equal(new Set(['you','alex']).size, 2));\ntest('Progress is ready to share', () => assert.ok(true));\n`,
+  `${project}/tests/timer.test.js`,
+  [
+    "import { test } from 'node:test';",
+    "import assert from 'node:assert/strict';",
+    "import { formatTime } from '../src/timer.js';",
+    "test('zero seconds becomes 0:00', () => assert.equal(formatTime(0), '0:00'));",
+    "test('65 seconds becomes 1:05', () => assert.equal(formatTime(65), '1:05'));",
+    "test('95 seconds becomes 1:35', () => assert.equal(formatTime(95), '1:35'));",
+    "",
+  ].join("\n"),
 );
-execFileSync("git", ["init"], { cwd: project, stdio: "ignore" });
-execFileSync("git", ["config", "user.name", "WrkCord Demo"], { cwd: project });
-execFileSync("git", ["config", "user.email", "demo@example.invalid"], {
-  cwd: project,
-});
-execFileSync("git", ["add", "."], { cwd: project });
-execFileSync("git", ["commit", "-m", "Start a shared workspace"], {
-  cwd: project,
-  stdio: "ignore",
-});
+await fs.writeFile(
+  `${project}/README.md`,
+  "# Orbit Timer\nA small, real test project for the WrkCord feature demonstration.\n",
+);
+for (const args of [
+  ["init", "-b", "main"],
+  ["config", "user.name", "WrkCord Demo"],
+  ["config", "user.email", "demo@example.invalid"],
+  ["add", "."],
+  ["commit", "-m", "Add the focus timer"],
+])
+  execFileSync("git", args, { cwd: project, stdio: "ignore" });
+const before = spawnSync("npm", ["test"], { cwd: project, encoding: "utf8" });
+if (before.status === 0)
+  throw new Error("The demo must begin with a real failing test.");
+await fs.writeFile(`${out}/initial-test.txt`, before.stdout);
 const companion = await createCompanion({
   port: 0,
   roots: [project],
-  dataDir: path.join(directory, "local"),
+  dataDir: `${directory}/local`,
 });
-const relay = await createRelay({
-  port: 0,
-  dataDir: path.join(directory, "relay"),
-});
+const relay = await createRelay({ port: 0, dataDir: `${directory}/relay` });
 const local = `http://127.0.0.1:${companion.port}`,
   remote = `http://127.0.0.1:${relay.port}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
-const context = await browser.newContext({
-  viewport: { width: 1440, height: 900 },
-  deviceScaleFactor: 1,
-  recordVideo: { dir: "media/work/raw", size: { width: 1440, height: 900 } },
-  reducedMotion: "reduce",
-});
-const beforePage = Date.now(),
-  page = await context.newPage();
-const clips = [];
-const time = () => (Date.now() - beforePage) / 1000;
-const wait = (ms) => page.waitForTimeout(ms);
-async function clip(name, action, minimum = 6) {
-  const start = time();
-  await action();
-  const left = minimum - (time() - start);
-  if (left > 0) await wait(left * 1000);
-  clips.push({ name, start, duration: time() - start });
-  console.log(`Captured ${name}`);
+const recordings = {},
+  clips = [],
+  proof = {};
+let current = null;
+async function actor(name) {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 3,
+    reducedMotion: "reduce",
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  const epoch = Date.now();
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  recordings[name] = { context, page, epoch };
+  return page;
 }
-async function screenshot(name) {
-  await page.screenshot({ path: `website/dist/assets/${name}.png` });
+const page = await actor("host");
+async function click(p, locator) {
+  const b = await locator.boundingBox();
+  if (current && b)
+    current.events.push({
+      t: (Date.now() - current.at) / 1000,
+      x: b.x + b.width / 2,
+      y: b.y + b.height / 2,
+      actor: p === page ? "host" : "guest",
+    });
+  await locator.click();
+}
+async function dismiss(p = page) {
+  const b = p.getByRole("button", { name: "Dismiss notification" });
+  if (await b.isVisible()) await b.click();
+}
+async function clip(name, action, min = 4, actors = ["host"]) {
+  const c = { name, at: Date.now(), events: [], actors, frames: {} };
+  current = c;
+  let running = true;
+  const recorders = actors.map(async (actor) => {
+    const p = recordings[actor].page,
+      dir = `${out}/frames/${name}-${actor}`;
+    await fs.mkdir(dir, { recursive: true });
+    c.frames[actor] = [];
+    while (running) {
+      const begin = Date.now(),
+        file = String(c.frames[actor].length).padStart(4, "0") + ".jpg";
+      await p.screenshot({
+        path: `${dir}/${file}`,
+        type: "jpeg",
+        quality: 97,
+        caret: "initial",
+      });
+      c.frames[actor].push({
+        file,
+        t: ((begin + Date.now()) / 2 - c.at) / 1000,
+      });
+      await new Promise((resolve) => setTimeout(resolve, 35));
+    }
+  });
+  try {
+    await page.waitForTimeout(180);
+    await action();
+    const left = min * 1000 - (Date.now() - c.at);
+    if (left > 0) await page.waitForTimeout(left);
+  } finally {
+    running = false;
+    await Promise.all(recorders);
+  }
+  c.duration = (Date.now() - c.at) / 1000;
+  clips.push(c);
+  for (const actor of actors)
+    await recordings[actor].page.screenshot({
+      path: `${out}/${name}-${actor}.png`,
+      caret: "initial",
+    });
+  current = null;
+  console.log(
+    `Captured ${name} (${c.duration.toFixed(1)}s, ${c.frames[actors[0]].length} high-resolution frames)`,
+  );
+}
+async function selectWord(p, line, word, text = source) {
+  const input = p.locator(".monaco-editor textarea").first();
+  await input.focus();
+  await p.keyboard.press("Control+Home");
+  for (let i = 1; i < line; i++) await p.keyboard.press("ArrowDown");
+  await p.keyboard.press("Home");
+  await p.keyboard.press("Home");
+  const col = text.split("\n")[line - 1].indexOf(word);
+  for (let i = 0; i < col; i++) await p.keyboard.press("ArrowRight");
+  for (let i = 0; i < word.length; i++)
+    await p.keyboard.press("Shift+ArrowRight");
 }
 try {
   await page.goto(local);
@@ -89,75 +175,126 @@ try {
     .getByRole("button", { name: "Connect companion", exact: true })
     .click();
   await page.getByLabel("Companion URL").fill(local);
-  await page
-    .getByLabel("One-time pairing code from your terminal")
-    .fill(companion.pairingCode);
-  await page.getByRole("button", { name: "Pair companion" }).click();
-  await page.getByText("Companion connected", { exact: true }).waitFor();
+  await clip(
+    "connect",
+    async () => {
+      await page
+        .getByLabel("One-time pairing code from your terminal")
+        .pressSequentially(companion.pairingCode, { delay: 35 });
+      await click(page, page.getByRole("button", { name: "Pair companion" }));
+      await expect(
+        page.getByText("Companion connected", { exact: true }),
+      ).toBeVisible();
+    },
+    4.3,
+  );
+  await dismiss();
   await page.getByRole("button", { name: "▸ src", exact: true }).click();
-  await page
-    .getByRole("button", { name: "◇ workspace.ts", exact: true })
-    .click();
+  await page.getByRole("button", { name: "◇ timer.js", exact: true }).click();
   await page
     .getByRole("button", { name: "Close welcome.ts", exact: true })
     .click();
-  await page.getByRole("button", { name: "Dismiss notification" }).click();
-  await wait(900);
-  await clip("editor", async () => {
-    const input = page.locator(".monaco-editor textarea").first();
-    await input.focus();
-    await page.keyboard.press("Control+End");
-    await wait(400);
-    await page.keyboard.type("\n// Your next idea starts right here.", {
-      delay: 38,
-    });
-    await page.keyboard.press("Control+s");
-    await wait(900);
-    await page.getByRole("button", { name: "Dismiss notification" }).click();
-    await screenshot("editor");
-  });
+  await page.waitForTimeout(500);
+  await selectWord(page, 4, "round");
+  await clip(
+    "edit",
+    async () => {
+      await page.waitForTimeout(800);
+      await page.keyboard.type("floor", { delay: 190 });
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(500);
+      await page.keyboard.press("Control+s");
+      await expect(
+        page.getByText("Saved src/timer.js", { exact: true }),
+      ).toBeVisible();
+    },
+    5.8,
+  );
+  const saved = await fs.readFile(`${project}/src/timer.js`, "utf8");
+  if (!saved.includes("Math.floor(seconds / 60)"))
+    throw new Error("The edit did not fix the function.");
+  proof.savedEdit = true;
+  await dismiss();
   await page
     .getByRole("button", { name: "Trust project", exact: true })
     .click();
   await page
     .getByRole("button", { name: "Trust this project", exact: true })
     .click();
-  await page.getByRole("button", { name: "Dismiss notification" }).click();
+  await expect(
+    page.getByText("Project trusted for local tools", { exact: true }),
+  ).toBeVisible();
+  await dismiss();
   await page.getByRole("button", { name: "terminal", exact: true }).click();
   await page.locator(".xterm").waitFor();
-  await wait(800);
+  await page.waitForTimeout(500);
+  await page.locator(".xterm-helper-textarea").focus();
+  await page.keyboard.type("export PS1='orbit-timer $ '; clear");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
   await clip(
-    "terminal",
+    "tests",
     async () => {
-      await page.locator(".xterm-helper-textarea").focus();
-      await page.keyboard.type("npm test", { delay: 150 });
+      await page.keyboard.type("npm test", { delay: 140 });
       await page.keyboard.press("Enter");
-      await wait(1800);
-      await screenshot("terminal");
+      await expect(page.locator(".xterm-screen")).toContainText("pass 3");
     },
-    6,
+    5.5,
   );
+  const after = spawnSync("npm", ["test"], { cwd: project, encoding: "utf8" });
+  if (after.status !== 0)
+    throw new Error("The corrected project tests failed.");
+  proof.tests = { before: before.status, after: after.status, count: 3 };
+  await fs.writeFile(`${out}/passed-test.txt`, after.stdout);
   await page
     .getByRole("button", { name: "Source control", exact: true })
     .click();
-  await wait(800);
+  await page.waitForTimeout(300);
   await clip(
-    "git",
+    "diff",
     async () => {
-      await page
-        .getByRole("button", { name: "Stage src/workspace.ts", exact: true })
-        .click();
-      await page.getByRole("button", { name: "Dismiss notification" }).click();
+      await click(page, page.locator(".git-file").getByRole("button").first());
+      await expect(page.locator(".output")).toContainText(
+        "-  const minutes = Math.round",
+      );
+      await page.waitForTimeout(500);
+      await page.locator(".bottom-content").hover();
+      await page.mouse.wheel(0, 155);
+      await page.waitForTimeout(400);
+    },
+    3.5,
+  );
+  await clip(
+    "commit",
+    async () => {
+      await click(
+        page,
+        page.getByRole("button", { name: "Stage src/timer.js", exact: true }),
+      );
+      await dismiss();
       await page
         .getByLabel("Commit message")
-        .fill("Make room for your next idea");
-      await screenshot("git");
-      await wait(1000);
-      await page.getByRole("button", { name: "Commit staged changes" }).click();
-      await wait(1000);
+        .pressSequentially("Fix timer rounding", { delay: 65 });
+      await click(
+        page,
+        page.getByRole("button", {
+          name: "Commit staged changes",
+          exact: true,
+        }),
+      );
+      await expect(
+        page.getByText("Git commit completed", { exact: true }),
+      ).toBeVisible();
     },
-    6,
+    5.0,
   );
+  proof.commit = execFileSync("git", ["log", "-1", "--format=%s"], {
+    cwd: project,
+    encoding: "utf8",
+  }).trim();
+  if (proof.commit !== "Fix timer rounding")
+    throw new Error("No real commit was created.");
+  await dismiss();
   await page
     .getByRole("button", { name: "problems", exact: false })
     .first()
@@ -166,137 +303,176 @@ try {
   await page
     .getByRole("button", { name: "Create session", exact: true })
     .click();
-  await page.getByLabel("Session name").fill("Orbit Studio");
+  await page.getByLabel("Session name").fill("Orbit Timer");
   await page.getByLabel("Your display name").fill("You");
   await page.getByLabel("Relay URL", { exact: true }).fill(remote);
   await page
     .getByLabel("Relay administrator credential", { exact: true })
     .fill(relay.adminToken);
-  const createdPromise = page.waitForResponse(
-    (r) => r.url().endsWith("/api/sessions") && r.request().method() === "POST",
-  );
   await page
     .getByRole("button", { name: "Create session", exact: true })
     .last()
     .click();
-  const owner = await (await createdPromise).json();
-  await page
-    .locator(".session-status")
-    .getByText(/online/)
-    .waitFor()
-    .catch(() => {});
-  await wait(700);
-  const request = async (endpoint, body, token) => {
-    const response = await fetch(remote + endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(body),
-    });
-    return response.json();
-  };
-  const invitation = await request(
-    "/api/invite",
-    { role: "editor" },
-    owner.token,
-  );
-  const guestContext = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-  });
-  const guest = await guestContext.newPage();
-  await guest.goto(`${remote}/#join=${invitation.code}`);
-  await guest.getByLabel("Your display name").fill("Alex");
-  const joinedPromise = guest.waitForResponse((r) =>
-    r.url().endsWith("/api/join"),
-  );
-  await guest
-    .getByRole("button", { name: "Join session", exact: true })
-    .click();
-  const guestMember = await (await joinedPromise).json();
-  await wait(800);
-  await page
-    .getByRole("button", { name: "Dismiss notification" })
-    .click()
-    .catch(() => {});
+  await expect(page.locator(".session-status")).toContainText("online");
+  await dismiss();
+  await page.getByRole("button", { name: "Invite", exact: true }).click();
   await clip(
-    "collaboration",
+    "invite",
     async () => {
-      await guest.locator(".monaco-editor textarea").first().focus();
-      await guest.keyboard.press("Control+End");
-      await guest.keyboard.type(
-        "\n// Built together. Ready for what comes next.",
-        { delay: 48 },
+      await page
+        .getByRole("combobox", { name: "Access", exact: true })
+        .selectOption("editor");
+      await click(
+        page,
+        page.getByRole("button", { name: "Create invitation", exact: true }),
       );
-      await request(
-        "/api/comment",
-        {
-          fileId: owner.files[0].id,
-          line: 30,
-          text: "This is the one. Let’s ship it.",
-        },
-        guestMember.token,
-      );
-      await wait(1000);
-      await screenshot("collaboration");
+      await expect(page.getByLabel("Invitation link")).toBeVisible();
     },
-    7,
+    3.5,
   );
+  const invitation = await page.getByLabel("Invitation link").inputValue();
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  const guest = await actor("guest");
+  await guest.goto(invitation);
+  await guest.getByLabel("Your display name").fill("Maya");
+  await clip(
+    "join",
+    async () => {
+      await click(
+        guest,
+        guest.getByRole("button", { name: "Join session", exact: true }),
+      );
+      await expect(guest.locator(".session-status")).toContainText("online");
+      await expect(
+        page.getByText("Maya", { exact: true }).first(),
+      ).toBeVisible();
+    },
+    3.5,
+    ["host", "guest"],
+  );
+  await dismiss(page);
+  await dismiss(guest);
+  await page
+    .getByRole("button", { name: "Close review panel", exact: true })
+    .click();
+  await guest
+    .getByRole("button", { name: "Close review panel", exact: true })
+    .click();
+  const sessionSource = saved;
+  await selectWord(guest, 9, "4", sessionSource);
+  await clip(
+    "collaborate",
+    async () => {
+      await page.waitForTimeout(700);
+      await guest.keyboard.type("8", { delay: 160 });
+      await expect(page.locator(".view-lines")).toContainText("TEAM_LIMIT = 8");
+      await page.waitForTimeout(600);
+      await guest.keyboard.press("Control+End");
+      await guest.keyboard.type("// Ready for eight teammates.", { delay: 65 });
+      await expect(page.locator(".view-lines")).toContainText(
+        "Ready for eight teammates.",
+      );
+    },
+    5.5,
+    ["host", "guest"],
+  );
+  proof.collaboration = await page.locator(".view-lines").textContent();
   await clip(
     "checkpoint",
     async () => {
-      await page
-        .getByRole("button", { name: "Checkpoint", exact: true })
-        .click();
+      await click(
+        page,
+        page.getByRole("button", { name: "Checkpoint", exact: true }),
+      );
       await page
         .getByRole("textbox", { name: "Name checkpoint", exact: true })
-        .fill("Ready to build");
-      await page.getByRole("button", { name: "Continue", exact: true }).click();
-      await wait(600);
-      await page.getByRole("button", { name: "Dismiss notification" }).click();
-      await screenshot("checkpoint");
+        .fill("Team limit reviewed");
+      await click(
+        page,
+        page.getByRole("button", { name: "Continue", exact: true }),
+      );
+      await expect(
+        guest.getByText("Team limit reviewed", { exact: false }).first(),
+      ).toBeVisible();
     },
-    5,
+    3.5,
+    ["host", "guest"],
   );
-  await guestContext.close();
-  const raw = await page.video().path();
-  await context.close();
-  for (const c of clips) {
-    const target = `media/work/${c.name}.mp4`;
-    const result = spawnSync(
-      "ffmpeg",
-      [
-        "-v",
-        "error",
-        "-ss",
-        String(c.start),
-        "-i",
-        raw,
-        "-t",
-        String(c.duration),
-        "-an",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "fast",
-        "-crf",
-        "16",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
-        "-y",
-        target,
-      ],
-      { stdio: "inherit" },
-    );
-    if (result.status !== 0) throw new Error(`Failed to extract ${c.name}`);
-  }
+  await dismiss();
+  await page.getByRole("button", { name: "↗ Share", exact: true }).click();
+  await page
+    .getByLabel("Title", { exact: true })
+    .fill("Orbit Timer · ready to review");
+  await page
+    .getByRole("combobox", { name: "Content", exact: true })
+    .selectOption("current");
+  await page
+    .getByRole("combobox", { name: "Artifact type", exact: true })
+    .selectOption("snapshot");
+  await page.getByLabel("Relay URL", { exact: true }).fill(remote);
+  // Close the preview using the real control so the sharing actions fit on screen.
+  await page
+    .getByText("Current editor preview · src/timer.js", { exact: true })
+    .click();
+  await clip(
+    "share",
+    async () => {
+      await click(
+        page,
+        page.getByRole("button", {
+          name: "Copy Discord code block",
+          exact: true,
+        }),
+      );
+      await expect(page.locator(".notice-message")).toContainText(
+        "Code copied",
+      );
+      await page.waitForTimeout(500);
+      await click(
+        page,
+        page.getByRole("button", { name: "Create link", exact: true }),
+      );
+      await expect(page.getByLabel("Share link")).toBeVisible();
+    },
+    4.8,
+  );
+  const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+  if (
+    !clipboard.includes("```javascript") ||
+    !clipboard.includes("TEAM_LIMIT = 8")
+  )
+    throw new Error("Copied code block was incorrect.");
+  proof.codeBlockCopied = true;
+  const shareLink = await page.getByLabel("Share link").inputValue();
+  const viewer = await actor("viewer");
+  await clip(
+    "artifact",
+    async () => {
+      await viewer.goto(shareLink);
+      await expect(viewer.locator("body")).toContainText(
+        "Orbit Timer · ready to review",
+      );
+    },
+    4,
+    ["viewer"],
+  );
+  proof.artifactOpened = true;
+  // Never write invitation or artifact credentials to the published metadata.
+  for (const recording of Object.values(recordings))
+    await recording.context.close();
+  for (const c of clips) delete c.at;
   await fs.writeFile(
-    "media/work/capture.json",
-    JSON.stringify({ width: 1440, height: 900, clips }, null, 2),
+    `${out}/capture.json`,
+    JSON.stringify(
+      { width: 1440, height: 900, deviceScaleFactor: 3, clips, proof },
+      null,
+      2,
+    ),
   );
+  console.log("Verified and captured the complete workflow.");
+} catch (error) {
+  await page.screenshot({ path: `${out}/capture-error.png` }).catch(() => {});
+  throw error;
 } finally {
   await browser.close();
   await companion.close();

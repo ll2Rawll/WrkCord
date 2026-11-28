@@ -23,8 +23,8 @@ jobs:
       - name: Package release assets
         run: |
           mkdir -p release
-          cp website/dist/assets/wrkcord-trailer.mp4 release/WrkCord-Trailer.mp4
-          cp website/dist/assets/wrkcord-trailer-vertical.mp4 release/WrkCord-Trailer-Vertical.mp4
+          cp website/dist/assets/wrkcord-demo-v2.mp4 release/WrkCord-Trailer.mp4
+          cp website/dist/assets/wrkcord-demo-v2-vertical.mp4 release/WrkCord-Trailer-Vertical.mp4
           npm run package
       - name: Publish alpha release
         env:

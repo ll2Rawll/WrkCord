@@ -1,28 +1,30 @@
 WEBVTT
 
-00:00.000 --> 00:03.930
+00:00.000 --> 00:03.370
 [Music]
-Your next idea already has a home. Meet WrkCord.
+WrkCord: a coding workspace for BetterDiscord.
+Start the local companion and pair your project.
 
-00:03.930 --> 00:09.030
-A real editor. Right here.
-Monaco, completion, formatting, recovery.
+00:03.370 --> 00:07.800
+Edit and save real files with Monaco.
+Fix the timer: replace Math.round with Math.floor.
 
-00:09.030 --> 00:13.800
-Make it run.
-Private terminals, Git, and Node debugging.
+00:07.800 --> 00:11.730
+Run npm test in your private terminal.
+All three project tests pass.
 
-00:13.800 --> 00:19.200
-Build together.
-Live sessions, cursors, and review.
+00:11.730 --> 00:16.200
+Review the diff, stage timer.js,
+and commit “Fix timer rounding”.
 
-00:19.200 --> 00:24.430
-A moment worth saving.
-Named checkpoints and shared progress.
+00:16.200 --> 00:22.170
+A teammate joins through a browser.
+Maya changes the team limit; you see the edit live.
 
-00:24.430 --> 00:27.100
-Code. Run. Collaborate.
+00:22.170 --> 00:27.100
+Copy formatted code for Discord chat,
+or share a read-only snapshot that opens in a browser.
 
 00:27.100 --> 00:30.000
-WrkCord. Your workspace. Inside Discord.
-ll2Rawll.github.io/WrkCord
+WrkCord: install the plugin and start the companion.
+ll2rawll.github.io/WrkCord

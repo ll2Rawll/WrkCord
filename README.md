@@ -116,6 +116,6 @@ See [verification results](docs/VERIFICATION.md), [security boundaries](docs/SEC
 
 ## Website and launch film
 
-The responsive GitHub Pages site lives in `website/dist/`. The Pages workflow publishes it from `main`. The 30-second launch film uses footage captured from the working browser interface; see [media production and credits](media/README.md). A separately composed vertical cut is included in the release.
+The responsive GitHub Pages site lives in `website/dist/`. The Pages workflow publishes it from `main`. The 30-second feature demonstration follows a real project through pairing, editing, passing tests, committing, live collaboration, and sharing; see [media production and credits](media/README.md). A separately composed vertical cut is included in the release and plays automatically when the film is opened on a phone.
 
 Website code and motion-graphics code are MIT licensed. The bundled fonts have their own OFL licenses. The user-supplied soundtrack is excluded from the code license; no third-party music rights are granted by this repository.
