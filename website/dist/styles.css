@@ -611,12 +611,18 @@ h2 {
 }
 .film-footnote {
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   justify-content: space-between;
   margin-top: 16px;
   font-size: 11px;
   color: #6e657d;
 }
+.film-footnote > span {
+  flex: 1 1 260px;
+}
 .film-footnote > a {
+  white-space: nowrap;
   color: #b0a0ca;
 }
 .details {

@@ -28,7 +28,7 @@ assert.ok(css.includes("prefers-reduced-motion"));
 assert.ok(!html.includes("localhost"));
 assert.ok(!html.includes("TODO"));
 assert.ok(
-  (await fs.stat(path.join(root, "assets/wrkcord-demo-v2.mp4"))).size > 1000000,
+  (await fs.stat(path.join(root, "assets/wrkcord-film-v3.mp4"))).size > 1000000,
 );
 console.log(
   `Site check passed: ${new Set(references).size} asset/link references, anchors, local assets, and video present.`,

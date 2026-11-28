@@ -1,24 +1,22 @@
-# WrkCord feature demonstration
+# WrkCord — Right here
 
-The revised 30-second film follows **one real project through six workflows**. It replaces the original launch montage with specific actions and visible results. The 1920 × 1080 and 1080 × 1920 editions have separate layouts and crops. Both export at 30 fps with stereo AAC audio; the website plays the vertical edition on narrow screens.
+The main film is a quieter, visual introduction: **conversation → code → collaboration → conversation**. Three short headlines replace the previous explanatory panels. Continuous product footage, gentle camera moves, short dissolves, and generous spacing keep the actions in focus. Both editions are 30 seconds long: 1920 × 1080 and 1080 × 1920, with 60 fps motion graphics over native browser video. Portrait uses its own camera framing.
 
-## What is demonstrated
+## What is real, and what is staged
 
-| Time              | Action                                                | Verified result                                                                                   |
-| ----------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 00:00–00:03.37    | Pair the local companion                              | The project connects using its one-time pairing code.                                             |
-| 00:03.37–00:07.80 | Change `Math.round` to `Math.floor` in `src/timer.js` | Ctrl+S writes the corrected function to the actual file.                                          |
-| 00:07.80–00:11.73 | Run `npm test` in the private terminal                | Three assertions on that function pass; the original function failed one of them.                 |
-| 00:11.73–00:16.20 | Inspect the diff, stage the file, and commit          | A real Git commit named `Fix timer rounding` exists.                                              |
-| 00:16.20–00:22.17 | Join from a second browser and change the team limit  | Maya's edit appears in the host's shared document. Both views are recorded from the same session. |
-| 00:22.17–00:27.10 | Copy a Discord code block and open a shared artifact  | The clipboard contains the edited code; the snapshot opens in another browser.                    |
-| 00:27.10–00:30.00 | Installation call to action                           | Plugin, companion, and project URL.                                                               |
+The actual built `WrkCord.plugin.js` runs unchanged inside its real sandboxed iframe. The surrounding Discord-style UI is a **local recreation**, labeled throughout the film; a Discord desktop client was not available. `scripts/media/discord-stage.html` is a filming fixture, not a new product interface. Its chat, names, reaction, and server are fictional. The plugin opens as an overlay and returns to chat using its existing control. There is no invented docking or voice integration.
 
-The footage comes from the **working WrkCord browser interface**, which shares its application code with the BetterDiscord plugin. It is not a recording of the Discord desktop client. Orbit Timer and Maya are demo content. The three visible tests exercise the demo's actual timer function; they are separate from the plugin's own test suite. Code is copied for the user to paste into a chosen conversation; no message is sent to another person during capture.
+The companion and relay really run. The capture verifies a saved file edit, three passing timer tests after the fix, a second browser participant’s edits arriving in the session, and the real plugin clipboard bridge. The copied text is pasted into the local stage and compared byte for byte. **No Discord account is accessed and no external message is sent.** Pairing and session setup happen off camera. Timing is compressed for the edit; this is not an uncut real-time recording.
 
-The capture script checks the disk write, test results, Git commit, document convergence, copied code block, and opened artifact. It also records an invitation and checkpoint. Only the six workflows listed above appear in the final edit. The app is unchanged for filming.
+| Time              | Visual                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| 00:00–00:05.60    | A conversation; the real WrkCord launcher opens the workspace.                                     |
+| 00:05.60–00:13.20 | The timer is edited and saved; its actual tests run.                                               |
+| 00:13.20–00:20.90 | Maya joins from a second browser and edits the shared code.                                        |
+| 00:20.90–00:27.30 | A macro of the real copy control; the plugin closes and the copied code appears in the local chat. |
+| 00:27.30–00:30.00 | WrkCord identity and project address.                                                              |
 
-Crops use timestamped browser screenshots at three times the CSS pixel density (4320 × 2700), keeping small code and controls legible. The edit compresses the workflow and holds some details for reading; it is not an uncut real-time recording. Pointer indicators correspond to recorded click coordinates. On-screen result labels describe outcomes verified by the capture script. No generated screenshot substitutes for an app operation.
+The [V2 detailed walkthrough](DETAILED-WALKTHROUGH.md) remains available as a secondary website link. It explains setup, Git, and sharing in more detail. Its capture and render scripts are retained as `media:*` npm commands.
 
 ## Credits and licensing
 
@@ -28,21 +26,22 @@ Crops use timestamped browser screenshots at three times the CSS pixel density (
 
 The opening audio segment is encoded to AAC without time stretching, replacement, or volume adjustment. The remainder of the original attachment is not published, and no separate audio track is distributed.
 
-## Reproduce
+## Reproduce the main film
 
-Use Node.js 24+, FFmpeg with libx264, and Chromium:
+Requires Node.js 24+, Git, Chromium, FFmpeg/libx264, and the optional node-pty dependency:
 
 ```sh
 npm ci
 npm run build
-# Set CHROMIUM_PATH if Chromium is not at /usr/bin/chromium.
-npm run media:capture
-npm run media:prepare
-npm run media:render -- /absolute/path/to/original-audio stills
-npm run media:render -- /absolute/path/to/original-audio wide
-npm run media:render -- /absolute/path/to/original-audio vertical
+npm run film:capture
+npm run film:prepare
+npm run film:render -- /absolute/path/to/original-audio stills
+npm run film:render -- /absolute/path/to/original-audio vertical-stills
+npm run film:render -- /absolute/path/to/original-audio wide
+npm run film:render -- /absolute/path/to/original-audio vertical
+npm run test:site
 ```
 
-Capture requires Git and the optional node-pty dependency. It creates a temporary sample project, companion, relay, and separate browser contexts, then cleans them up. Timestamped frames and proof metadata stay in ignored `media/work/demo/`. The original soundtrack must be provided separately.
+Set `CHROMIUM_PATH` if necessary. Capture creates temporary local services and a sample project, then cleans them up. Native browser video records at 2880 × 1800 with 2× display magnification; the film is composed from decoded video frames. The renderer interpolates camera motion at 60 fps. This does not claim 60 distinct source video frames per second. Click indicators use captured control positions. Footage, review frames, and proof metadata stay in ignored `media/work/film/`.
 
-The static website is in `website/dist/`. `npm run test:site` checks its references and required assets. The Pages workflow publishes that folder; the release workflow packages the latest film assets under the stable `WrkCord-Trailer.mp4` and `WrkCord-Trailer-Vertical.mp4` download names.
+The original soundtrack must be supplied separately. The site uses cache-distinct V3 assets and selects portrait on narrow screens. GitHub Pages publishes `website/dist/`; the release workflow uploads the main films under the stable `WrkCord-Trailer.mp4` and `WrkCord-Trailer-Vertical.mp4` names.
