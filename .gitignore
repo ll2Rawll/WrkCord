@@ -1,0 +1,16 @@
+node_modules/
+/dist/
+release/
+test-results/
+playwright-report/
+*.sqlite*
+*.log
+.env
+
+media/work/
+website/.openai/
+website/dist/assets/editor.png
+website/dist/assets/terminal.png
+website/dist/assets/git.png
+website/dist/assets/collaboration.png
+website/dist/assets/checkpoint.png

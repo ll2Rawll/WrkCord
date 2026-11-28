@@ -1,0 +1,61 @@
+{
+  "name": "wrkcord",
+  "version": "0.1.1",
+  "description": "Local-first BetterDiscord development workbench with a separate companion and collaboration relay",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "node scripts/licenses.mjs && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "playwright test",
+    "companion": "node apps/companion/server.mjs",
+    "relay": "node apps/relay/server.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:ui",
+    "test:docker": "node --test tests/docker.integration.mjs",
+    "backup": "node scripts/backup.mjs",
+    "package": "node scripts/package.mjs",
+    "format": "prettier --write apps packages scripts tests docs README.md tsconfig.json playwright.config.ts package.json",
+    "media:capture": "node scripts/media/capture.mjs",
+    "media:prepare": "node scripts/media/prepare.mjs",
+    "media:render": "node scripts/media/render.mjs",
+    "test:site": "node scripts/site-check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "chokidar": "^6.0.0",
+    "ignore": "^7.0.17",
+    "monaco-editor": "0.52.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.1",
+    "y-monaco": "^0.1.6",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
+    "typescript": "5.9.3"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.1.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}
