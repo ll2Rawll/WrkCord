@@ -58,6 +58,7 @@ a:focus-visible {
   outline-offset: 6px;
 }
 img {
+  height: auto;
   max-width: 100%;
   display: block;
 }
@@ -504,21 +505,27 @@ h2 {
   color: #a59bb5;
 }
 .showcase-screen {
-  padding: 24px 0 24px 0;
+  padding: 24px 24px 24px 0;
   position: relative;
   min-width: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
+}
+.showcase-screen a {
+  display: block;
 }
 .showcase-screen img {
-  max-width: none;
-  width: 800px;
+  width: 100%;
+  height: auto;
   border: 1px solid #b79bea33;
   border-radius: 8px;
-  box-shadow: 0 30px 50px #0008;
-  transform: translateX(14px);
+  box-shadow: 0 20px 40px #0005;
   transition: opacity 0.18s;
+}
+.screenshot-hint {
+  display: block;
+  margin-top: 12px;
+  color: #b9accd;
+  font-size: 14px;
+  text-align: right;
 }
 .film-section {
   padding-top: 20px;
@@ -959,9 +966,7 @@ footer > p {
   .showcase-copy h3 {
     font-size: 28px;
   }
-  .showcase-screen img {
-    width: 700px;
-  }
+
   .detail-grid {
     gap: 25px;
     grid-template-columns: repeat(2, 1fr);
@@ -1151,14 +1156,7 @@ footer > p {
     margin-top: 22px;
   }
   .showcase-screen {
-    padding: 0 0 0 20px;
-    height: 280px;
-    overflow: hidden;
-    display: block;
-  }
-  .showcase-screen img {
-    width: 580px;
-    transform: none;
+    padding: 0 18px 22px;
   }
   .film-section {
     padding-top: 0;

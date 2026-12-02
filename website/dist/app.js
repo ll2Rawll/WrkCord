@@ -49,6 +49,7 @@ function selectTab(tab) {
   const image = document.getElementById("view-image");
   image.src = `assets/${data.image}`;
   image.alt = data.alt;
+  document.getElementById("view-full-image").href = image.src;
   const pills = document.getElementById("view-pills");
   pills.replaceChildren(
     ...data.pills.map((text) => {
