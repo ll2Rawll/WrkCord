@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbit — Team focus</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: #e9ede6;
+        color: #26372f;
+        font-family: Arial, sans-serif;
+      }
+      .app {
+        height: 100%;
+        padding: 24px 30px;
+        display: grid;
+        grid-template-columns: 1fr 210px;
+        gap: 22px;
+        overflow: hidden;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .symbol {
+        width: 17px;
+        height: 17px;
+        border: 4px solid #688374;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: 30px;
+        letter-spacing: -1px;
+        font-weight: 500;
+        margin: 24px 0 7px;
+      }
+      p {
+        font-size: 13px;
+        color: #7b897f;
+        margin: 0 0 22px;
+      }
+      .team {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 0 0 21px;
+      }
+      .person {
+        height: 25px;
+        width: 25px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #b1beb1;
+        border: 2px solid #e9ede6;
+        font-size: 9px;
+        color: #3f5748;
+        margin-left: -5px;
+      }
+      .person:first-child {
+        margin-left: 0;
+        background: #bbc4d0;
+      }
+      .seats {
+        font-size: 11px;
+        color: #65766b;
+        margin-left: 8px;
+      }
+      button {
+        border: 0;
+        border-radius: 24px;
+        padding: 12px 24px;
+        background: #324d3f;
+        color: #f0f4ee;
+        font: 600 12px Arial;
+        cursor: pointer;
+      }
+      .timer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .timer svg {
+        width: 204px;
+        height: 204px;
+        transform: rotate(-90deg);
+      }
+      .clock-wrap {
+        position: absolute;
+        text-align: center;
+      }
+      .clock {
+        font-size: 58px;
+        letter-spacing: -3px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+      .duration {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        color: #869285;
+        margin-top: 7px;
+      }
+      .state {
+        font-size: 10px;
+        color: #718479;
+        margin-top: 15px;
+      }
+      .ring {
+        transition: stroke-dashoffset 1s linear;
+      }
+      @media (max-width: 550px) {
+        .app {
+          padding: 20px;
+          grid-template-columns: 1fr 175px;
+          gap: 5px;
+        }
+        .timer svg {
+          width: 170px;
+          height: 170px;
+        }
+        .clock {
+          font-size: 50px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section>
+        <div class="brand"><i class="symbol"></i>ORBIT</div>
+        <h1>Make space<br />for good work.</h1>
+        <p>A little focus, together.</p>
+        <div class="team">
+          <span class="person">M</span><span class="person">Y</span
+          ><span class="person">J</span><span class="person">A</span
+          ><span class="seats" id="seats"></span>
+        </div>
+        <button id="start">Start focus</button>
+      </section>
+      <section class="timer">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <circle
+            cx="110"
+            cy="110"
+            r="98"
+            fill="none"
+            stroke="#d3dbd0"
+            stroke-width="3"
+          />
+          <circle
+            class="ring"
+            id="ring"
+            cx="110"
+            cy="110"
+            r="98"
+            fill="none"
+            stroke="#637f69"
+            stroke-width="4"
+            stroke-dasharray="616"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="clock-wrap">
+          <div class="clock" id="clock" aria-live="polite"></div>
+          <div class="duration">95-SECOND FOCUS</div>
+          <div class="state" id="state">Ready when you are</div>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import { formatTime, TEAM_LIMIT } from "./src/timer.js";
+      let seconds = 95,
+        running = false,
+        interval;
+      const clock = document.querySelector("#clock"),
+        button = document.querySelector("#start");
+      function paint() {
+        clock.textContent = formatTime(seconds);
+        document.querySelector("#ring").style.strokeDashoffset =
+          616 * (1 - seconds / 95);
+      }
+      document.querySelector("#seats").textContent = TEAM_LIMIT + " seats";
+      paint();
+      button.onclick = () => {
+        running = !running;
+        button.textContent = running ? "Pause focus" : "Resume focus";
+        document.querySelector("#state").textContent = running
+          ? "In the flow"
+          : "Paused";
+        clearInterval(interval);
+        if (running)
+          interval = setInterval(() => {
+            seconds = Math.max(0, seconds - 1);
+            paint();
+            if (!seconds) clearInterval(interval);
+          }, 1000);
+      };
+    </script>
+  </body>
+</html>

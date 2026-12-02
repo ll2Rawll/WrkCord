@@ -15,4 +15,6 @@ Validation: 26 backend integration tests and TypeScript checks pass; the existin
 Website: https://ll2Rawll.github.io/WrkCord/
 Setup: https://github.com/ll2Rawll/WrkCord#quick-start
 
-The new “Right here” film follows a conversation into the editor, through a real code fix and live collaboration, then back to chat using the plugin’s actual copy and return controls. It uses continuous footage, smooth camera moves, and three short headlines. The chat surroundings and demo participants are illustrative; no external message was sent. Phones use a separately framed portrait edition. The previous, more detailed walkthrough remains available on the website.
+The new “Build where you talk” film follows a bug report to a useful result: a real code edit corrects a timer preview from 2:35 to 1:35, the timer runs, three tests pass, a second participant edits the shared code, and a project link opens four files in another browser. The shared files are independently reconstructed and tested during capture. Short titles, larger product close-ups, and separately composed portrait footage keep the actions readable. The chat surroundings and demo participants are illustrative; no external message was sent. The previous detailed walkthrough remains available on the website.
+
+Website screenshots now retain their native aspect ratios at mobile and desktop sizes, with a full-size image link on every showcase tab. All three tabs pass layout checks at six widths from 360 to 1440 pixels.

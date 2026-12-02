@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:03.370
+[Music] A bug lands in chat: the timer shows 2:35 for 95 seconds.
+
+00:03.370 --> 00:05.500
+Open WrkCord over the Discord conversation.
+
+00:05.500 --> 00:09.800
+Change Math.round to Math.floor. Save and refresh the preview: 1:35. The timer runs.
+
+00:09.800 --> 00:12.800
+Run the project tests. Three passed, zero failed.
+
+00:12.800 --> 00:19.800
+Maya edits in a second browser. Her team-size change and comment appear in the shared session.
+
+00:19.800 --> 00:22.170
+Return to chat and paste the copied project link.
+
+00:22.170 --> 00:27.100
+The link opens a read-only snapshot with four project files in the recipient's browser.
+
+00:27.100 --> 00:30.000
+WrkCord. Build where you talk. ll2rawll.github.io/WrkCord

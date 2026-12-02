@@ -22,9 +22,10 @@
     "media:prepare": "node scripts/media/prepare.mjs",
     "media:render": "node scripts/media/render.mjs",
     "test:site": "node scripts/site-check.mjs",
-    "film:capture": "node scripts/media/capture-film.mjs",
-    "film:prepare": "node scripts/media/prepare-film.mjs",
-    "film:render": "node scripts/media/render-film.mjs"
+    "film:capture": "node scripts/media/capture-workflow.mjs",
+    "film:prepare": "node scripts/media/prepare-workflow.mjs",
+    "film:render": "node scripts/media/render-workflow.mjs",
+    "test:site:layout": "node scripts/site-layout-check.mjs"
   },
   "keywords": [],
   "author": "",

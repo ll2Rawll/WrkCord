@@ -1,0 +1,553 @@
+<!doctype html>
+<!-- Film-only, local Discord UI recreation. No Discord network connection or message sending. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WrkCord film stage — Discord UI recreation</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("/Inter.ttf");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        zoom: 2;
+      }
+      body {
+        margin: 0;
+        background: #1e1f22;
+        color: #dedee5;
+        font:
+          14px Inter,
+          system-ui;
+      }
+      button,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .stage {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 72px 238px 1fr;
+        grid-template-rows: 30px 1fr;
+        background: #313338;
+      }
+      .titlebar {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        background: #1e1f22;
+        font-size: 11px;
+        color: #92949d;
+        letter-spacing: 0.03em;
+      }
+      .servers {
+        background: #1e1f22;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 14px;
+        gap: 13px;
+      }
+      .server {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #303238;
+        color: #b6bac7;
+        font-size: 19px;
+      }
+      .server.active {
+        background: #7368da;
+        border-radius: 15px;
+        color: white;
+        position: relative;
+      }
+      .server.active:before {
+        content: "";
+        position: absolute;
+        left: -13px;
+        width: 4px;
+        height: 34px;
+        border-radius: 2px;
+        background: #eee;
+      }
+      .separator {
+        height: 2px;
+        width: 30px;
+        background: #35363c;
+      }
+      .channels {
+        background: #2b2d31;
+        display: flex;
+        flex-direction: column;
+      }
+      .server-title {
+        height: 52px;
+        border-bottom: 1px solid #232428;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        font-weight: 650;
+        font-size: 15px;
+      }
+      .category {
+        padding: 28px 16px 10px;
+        color: #9598a4;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.07em;
+      }
+      .channel {
+        margin: 2px 9px;
+        padding: 10px;
+        color: #9295a1;
+        border-radius: 5px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .channel.selected {
+        background: #3f4149;
+        color: #f0f0f6;
+      }
+      .hash {
+        font-size: 22px;
+        color: #9295a1;
+        line-height: 16px;
+        font-weight: 400;
+      }
+      .member {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 30px;
+        font-size: 13px;
+        color: #babcc7;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #d4ac99;
+        color: #3d2828;
+        font-weight: 600;
+        font-size: 14px;
+        position: relative;
+      }
+      .avatar.maya {
+        background: linear-gradient(150deg, #b2c9c1, #7d9c92);
+        color: #243e35;
+      }
+      .avatar.you {
+        background: linear-gradient(150deg, #c4b4ed, #9582ce);
+        color: #3b2b59;
+      }
+      .member .avatar {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+      }
+      .avatar:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: #62b990;
+        border: 3px solid #2b2d31;
+        position: absolute;
+        right: -2px;
+        bottom: -2px;
+        border-radius: 50%;
+      }
+      .account {
+        margin-top: auto;
+        background: #232428;
+        padding: 13px 12px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .account .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .account small {
+        color: #9194a1;
+        font-size: 10px;
+      }
+      .main {
+        display: grid;
+        grid-template-rows: 52px 1fr 80px;
+        min-height: 0;
+      }
+      .channel-title {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        border-bottom: 1px solid #26272c;
+        padding: 0 24px;
+        font-weight: 600;
+      }
+      .topic {
+        border-left: 1px solid #52545e;
+        padding-left: 14px;
+        font-size: 12px;
+        font-weight: 400;
+        color: #9b9eaa;
+      }
+      .tools {
+        margin-left: auto;
+        color: #a1a3b0;
+        letter-spacing: 15px;
+      }
+      .messages {
+        overflow: auto;
+        padding: 30px 30px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 25px;
+        scrollbar-width: none;
+      }
+      .welcome {
+        margin-bottom: 14px;
+      }
+      .welcome-symbol {
+        background: #41434b;
+        border-radius: 50%;
+        width: 62px;
+        height: 62px;
+        display: grid;
+        place-items: center;
+        font-size: 39px;
+        color: #b2b5c0;
+      }
+      .welcome h1 {
+        font-size: 29px;
+        letter-spacing: -1px;
+        margin: 17px 0 8px;
+        font-weight: 700;
+      }
+      .welcome p {
+        font-size: 13px;
+        color: #b1b4c0;
+        margin: 0;
+      }
+      .day {
+        font-size: 10px;
+        color: #8d8f9b;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 10px 0;
+      }
+      .day:before,
+      .day:after {
+        content: "";
+        height: 1px;
+        background: #41434b;
+        flex: 1;
+      }
+      .message {
+        display: flex;
+        gap: 16px;
+      }
+      .message-body {
+        min-width: 0;
+        max-width: 800px;
+      }
+      .message h2 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 7px;
+      }
+      .message h2 small {
+        font-size: 10px;
+        color: #8c8f9d;
+        font-weight: 400;
+        margin-left: 9px;
+      }
+      .message p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #d0d2dc;
+      }
+      .composer {
+        margin: 0 24px 24px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-radius: 8px;
+        background: #383a40;
+        padding: 14px 18px;
+        color: #b5b7c2;
+      }
+      .composer textarea {
+        flex: 1;
+        background: transparent;
+        outline: 0;
+        border: 0;
+        color: #eee;
+        resize: none;
+        height: 24px;
+        line-height: 24px;
+        font-size: 14px;
+      }
+      .composer textarea::placeholder {
+        color: #858895;
+      }
+      .plus {
+        border-radius: 50%;
+        background: #b5b7c2;
+        color: #383a40;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        display: grid;
+        place-items: center;
+      }
+      .message pre {
+        background: #26282d;
+        border: 1px solid #1f2125;
+        border-radius: 7px;
+        padding: 14px 18px;
+        margin: 8px 0 0;
+        font:
+          13px/1.65 ui-monospace,
+          monospace;
+        color: #dadce7;
+        white-space: pre-wrap;
+      }
+      .code-lang {
+        font: 10px Inter;
+        color: #a2a5b1;
+        display: block;
+        margin-bottom: 9px;
+      }
+      .reaction {
+        margin: 9px 0 0;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        border: 1px solid #8075be;
+        background: #5b508b33;
+        padding: 4px 9px;
+        border-radius: 7px;
+        color: #c5b9ef;
+        font-size: 12px;
+      }
+      .token {
+        color: #c0a5ed;
+      }
+      .num {
+        color: #b7d9aa;
+      }
+      .typing {
+        font-size: 11px;
+        color: #adafba;
+        margin-left: 54px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 18px;
+        border-radius: 9px;
+        background: #14161de8;
+        border: 1px solid #474451;
+        color: #ddd;
+        font-size: 11px;
+        z-index: 9999;
+        max-width: 520px;
+      }
+      .welcome {
+        display: none;
+      }
+      .messages {
+        gap: 19px;
+      }
+      .bug-image {
+        display: block;
+        width: 580px;
+        height: auto;
+        margin-top: 12px;
+        border-radius: 10px;
+        border: 1px solid #ffffff18;
+      }
+      .message .project-link {
+        display: inline-block;
+        color: #91baff;
+        font-size: 15px;
+        text-decoration: underline;
+        margin-top: 10px;
+      }
+      .message-body p {
+        max-width: 720px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="titlebar">
+        <span>Discord</span><span>Orbit Studio</span><span>−　□　×</span>
+      </div>
+      <aside class="servers">
+        <div class="server">◌</div>
+        <div class="separator"></div>
+        <div class="server active">◈</div>
+        <div class="server">✳</div>
+        <div class="server" style="font-size: 15px">S</div>
+        <div class="separator"></div>
+        <div class="server" style="color: #72bd9a">＋</div>
+      </aside>
+      <aside class="channels">
+        <div class="server-title">
+          Orbit Studio <span style="color: #aaa">⌄</span>
+        </div>
+        <div class="category">⌄　TEXT CHANNELS</div>
+        <div class="channel"><span class="hash">#</span> general</div>
+        <div class="channel selected">
+          <span class="hash">#</span> build-room
+        </div>
+        <div class="channel"><span class="hash">#</span> ideas</div>
+        <div class="channel"><span class="hash">#</span> releases</div>
+        <div class="category">⌄　THE TEAM</div>
+        <div class="member">
+          <div class="avatar maya">M</div>
+          Maya
+        </div>
+        <div class="member">
+          <div class="avatar you">Y</div>
+          You
+        </div>
+        <div class="account">
+          <div class="avatar you">Y</div>
+          <div>You<br /><small>Online</small></div>
+          <span style="margin-left: auto; color: #999">⚙</span>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="channel-title">
+          <span class="hash">#</span> build-room
+          <span class="topic">A little space to build together.</span
+          ><span class="tools">⌕　☷</span>
+        </div>
+        <div class="messages" id="messages">
+          <div class="welcome">
+            <div class="welcome-symbol">#</div>
+            <h1>Welcome to #build-room</h1>
+            <p>This is where ideas become something.</p>
+          </div>
+          <div class="day">Today</div>
+          <article class="message">
+            <div class="avatar maya">M</div>
+            <div class="message-body">
+              <h2>Maya <small>10:42 AM</small></h2>
+              <p>95 seconds shows 2:35. Can you fix the timer?</p>
+              <img
+                class="bug-image"
+                id="bug-image"
+                alt="The timer incorrectly displays 2:35 for 95 seconds"
+              />
+            </div>
+          </article>
+          <article class="message">
+            <div class="avatar you">Y</div>
+            <div class="message-body">
+              <h2>You <small>10:42 AM</small></h2>
+              <p>I’ll fix it here. Want to help with the team size?</p>
+            </div>
+          </article>
+        </div>
+        <div class="composer">
+          <span class="plus">+</span
+          ><textarea
+            aria-label="Message build-room"
+            placeholder="Message #build-room"
+          ></textarea
+          ><span>☺</span>
+        </div>
+      </main>
+    </div>
+    <script>
+      window.module = { exports: {} };
+      window.BdApi = {
+        Data: {
+          load: (n, k) => JSON.parse(localStorage.getItem(n + k) || "null"),
+          save: (n, k, v) => localStorage.setItem(n + k, JSON.stringify(v)),
+        },
+        UI: {
+          showToast: (text) => {
+            const t = document.createElement("div");
+            t.className = "toast";
+            t.textContent = text;
+            document.body.append(t);
+            setTimeout(() => t.remove(), 2200);
+          },
+        },
+        ContextMenu: { patch: () => () => {}, buildItem: (x) => x },
+      };
+      const composer = document.querySelector("textarea");
+      composer.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.shiftKey) return;
+        event.preventDefault();
+        const text = composer.value;
+        if (!text.trim()) return;
+        window.lastLocalMessage = text;
+        const msg = document.createElement("article");
+        msg.className = "message";
+        msg.innerHTML =
+          '<div class="avatar you">Y</div><div class="message-body"><h2>You <small>10:43 AM</small></h2></div>';
+        const body = msg.querySelector(".message-body"),
+          pre = document.createElement("pre");
+        const lines = text.split("\n");
+        if (lines[0].startsWith("```")) {
+          lines.shift();
+          if (lines.at(-1) === "```") lines.pop();
+        }
+        const p = document.createElement("p");
+        p.textContent = "Fixed and tested. Here’s the project.";
+        body.append(p);
+        const link = document.createElement("a");
+        link.className = "project-link";
+        link.href = text.trim();
+        link.textContent = "Open Orbit Timer · project snapshot";
+        link.target = "_blank";
+        link.rel = "noopener";
+        body.append(link);
+        document.querySelector("#messages").append(msg);
+        composer.value = "";
+        msg.scrollIntoView({ behavior: "smooth", block: "end" });
+        setTimeout(() => {
+          const r = document.createElement("div");
+          r.className = "reaction";
+          r.textContent = "✓  1";
+          body.append(r);
+          r.scrollIntoView({ behavior: "smooth", block: "end" });
+        }, 1000);
+      });
+    </script>
+    <script src="/plugin.js"></script>
+    <script>
+      window.plugin = new module.exports();
+      plugin.start();
+    </script>
+  </body>
+</html>
