@@ -1334,3 +1334,88 @@ footer > p {
     transform: none;
   }
 }
+
+/* Feature tour chapters retain the site's quiet, responsive layout. */
+.tour-index {
+  max-width: 1280px;
+  margin: 0 auto 90px;
+  padding: 0 40px;
+}
+.tour-index summary {
+  cursor: pointer;
+  color: var(--text, #f0edf7);
+  padding: 20px 0;
+  font-size: 1rem;
+}
+.tour-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tour-chapter {
+  text-align: left;
+  color: inherit;
+  background: #ffffff03;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+}
+.tour-chapter:hover,
+.tour-chapter:focus-visible {
+  background: #b6a1ff0d;
+  border-color: #b6a1ff66;
+}
+.tour-chapter time {
+  display: block;
+  color: #b6a1ff;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+}
+.tour-chapter span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.tour-chapter small {
+  display: block;
+  color: #9b98a8;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.tour-inventory {
+  font-size: 0.875rem;
+  color: #b6a1ff;
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .tour-chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .tour-index {
+    padding: 0 20px;
+    margin-bottom: 60px;
+  }
+  .tour-chapters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .film-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .film-heading > p {
+    text-align: left;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .film-heading > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

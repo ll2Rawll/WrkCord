@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Your workspace. Inside Discord. Open WrkCord, keep the conversation close.
+Floating launcher + shortcut • Isolated editor · minimize to chat • Import code blocks from messages
+
+00:00:04.000 --> 00:00:10.000
+A proper code editor. Monaco, with the tools your hands already know.
+Tabs · multicursor · folding • JS/TS completion + diagnostics • Formatting · command palette
+
+00:00:10.000 --> 00:00:15.000
+Work with real files. Keep your local project within reach.
+Create folders/files · rename • Project search + ignore rules • Revision-checked saves · compare disk
+
+00:00:15.000 --> 00:00:19.000
+Pick up where you left off. Recover drafts and restore deleted text files.
+Local draft journal • Private buffer recovery • Delete + restore without overwriting
+
+00:00:19.000 --> 00:00:25.000
+Git, without leaving the room. Review the change. Stage it. Commit it.
+Status · diff · stage / unstage • Commits · branches · stash • Fetch · fast-forward pull · push
+
+00:00:25.000 --> 00:00:29.000
+A real private terminal. Run your own tools on your trusted machine.
+Native PTY + resizing • Bounded scrollback • Terminal closes when you leave its panel
+
+00:00:29.000 --> 00:00:34.000
+Run, test, and keep the result. Configured commands, output, and clear outcomes.
+Project task configuration • Explicit commands + arguments • Cancel · time limits · result export
+
+00:00:34.000 --> 00:00:38.000
+Run a frozen snapshot. Optional Docker isolation for saved files.
+No network · restricted resources • Read-only root · dropped capabilities • Uses an already installed image
+
+00:00:38.000 --> 00:00:43.000
+Find out what happened. A private debugger for Node.js.
+Breakpoints · pause · stepping • Stack frames + scope inspection • Evaluate expressions
+
+00:00:43.000 --> 00:00:48.000
+See what you are building. Run saved HTML, CSS, and JavaScript in a preview.
+Isolated static preview • No Discord or companion credentials • Expiring preview · network disabled
+
+00:00:48.000 --> 00:00:52.000
+Make the request. See the response. A built-in HTTP client, through your companion.
+HTTP methods · headers · body • Inspect status + response • Requests stay under your control
+
+00:00:52.000 --> 00:00:56.000
+Look inside your data. Browse a local SQLite database.
+List tables • Inspect up to 100 rows • Read-only access
+
+00:00:56.000 --> 00:01:00.000
+Keep the plan with the project. A persistent notebook and simple task statuses.
+Project notes • To do · doing · done • Saved by your local companion
+
+00:01:00.000 --> 00:01:04.000
+Bring your language tools. Connect an installed local language server.
+Completion + diagnostics • Hover + formatting • External stdio LSP · open files
+
+00:01:04.000 --> 00:01:10.000
+Build together. Live. Invite teammates into the same files from a browser.
+Shared edits + cursors · follow • Owner · editor · reviewer · viewer • Reconnect · revoke access
+
+00:01:10.000 --> 00:01:15.000
+Review code in context. Keep decisions and checkpoints beside the work.
+Revision-anchored comments • Complete-file replacement proposals • Resolve reviews · immutable checkpoints
+
+00:01:15.000 --> 00:01:19.000
+Make the handoff count. Preserve context. Review before applying shared work.
+Handoff draft with open questions • Checkpoint JSON export • Explicit local apply + conflict checks
+
+00:01:19.000 --> 00:01:25.000
+Share more than a screenshot. Give someone code they can actually open.
+Discord code blocks · JSON export • Snippets · snapshots · patches · run results • Expiring links · revocation · secret checks
+
+00:01:25.000 --> 00:01:30.000
+WrkCord A place for the whole workflow.
+Local companion + self-hostable relay • Browser access · manual Discord calls • Open source · backup utility · desktop alpha

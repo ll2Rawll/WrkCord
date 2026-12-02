@@ -25,7 +25,12 @@
     "film:capture": "node scripts/media/capture-workflow.mjs",
     "film:prepare": "node scripts/media/prepare-workflow.mjs",
     "film:render": "node scripts/media/render-workflow.mjs",
-    "test:site:layout": "node scripts/site-layout-check.mjs"
+    "test:site:layout": "node scripts/site-layout-check.mjs",
+    "tour:capture": "node scripts/media/capture-features.mjs",
+    "tour:prepare": "node scripts/media/prepare-features.mjs",
+    "tour:render": "node scripts/media/render-features.mjs",
+    "tour:sync": "node scripts/media/sync-feature-tour.mjs",
+    "test:site:tour": "node scripts/site-tour-check.mjs"
   },
   "keywords": [],
   "author": "",

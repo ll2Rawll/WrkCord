@@ -28,7 +28,7 @@ assert.ok(css.includes("prefers-reduced-motion"));
 assert.ok(!html.includes("localhost"));
 assert.ok(!html.includes("TODO"));
 assert.ok(
-  (await fs.stat(path.join(root, "assets/wrkcord-workflow-v4.mp4"))).size >
+  (await fs.stat(path.join(root, "assets/wrkcord-features-v5.mp4"))).size >
     1000000,
 );
 console.log(

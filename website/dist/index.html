@@ -77,7 +77,7 @@
             <a class="button primary" href="#install">Get WrkCord</a
             ><button class="button ghost watch-film">
               <span class="play-small" aria-hidden="true"></span>Watch the
-              film<span class="duration">00:30</span>
+              film<span class="duration">01:30</span>
             </button>
           </div>
           <span class="release-note">v0.1.1 · Open-source desktop alpha</span>
@@ -174,16 +174,22 @@
             </div>
           </div>
           <div class="showcase-screen">
-            <a id="view-full-image" href="assets/editor.webp" target="_blank" rel="noopener" aria-label="Open full-size workspace screenshot">
-            <img
-              id="view-image"
-              src="assets/editor.webp"
-              width="1440"
-              height="900"
-              loading="lazy"
-              alt="WrkCord editor showing a TypeScript workspace"
-            />
-            <span class="screenshot-hint">Open full-size image</span>
+            <a
+              id="view-full-image"
+              href="assets/editor.webp"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size workspace screenshot"
+            >
+              <img
+                id="view-image"
+                src="assets/editor.webp"
+                width="1440"
+                height="900"
+                loading="lazy"
+                alt="WrkCord editor showing a TypeScript workspace"
+              />
+              <span class="screenshot-hint">Open full-size image</span>
             </a>
           </div>
         </div>
@@ -191,36 +197,248 @@
       <section class="film-section section" id="film">
         <div class="film-heading">
           <div>
-            <div class="eyebrow">A REAL FIX. A SHARED PROJECT.</div>
-            <h2>See the work <em>get done.</em></h2>
+            <div class="eyebrow">THE FULL FEATURE TOUR.</div>
+            <h2>Explore the <em>whole workspace.</em></h2>
           </div>
-          <p>Thirty seconds.<br />Write. Preview. Test. Share.</p>
+          <p>Ninety seconds.<br />Every tool gets its moment.</p>
         </div>
         <button
           class="film-poster watch-film"
-          aria-label="Play the 30-second WrkCord trailer"
+          aria-label="Play the 90-second WrkCord feature tour"
         >
           <img
-            src="assets/trailer-workflow-v4-poster.webp"
-            alt="A real code fix and working timer preview in WrkCord"
+            src="assets/feature-tour-v5-poster.webp"
+            alt="WrkCord feature tour showing its real editor and development tools"
             width="1920"
             height="1080"
             loading="lazy"
           /><span class="film-overlay"
             ><span class="play-large" aria-hidden="true"><i></i></span
             ><span class="film-label"
-              >PLAY THE FILM<span>00:30 · SOUND ON</span></span
+              >PLAY THE FILM<span>01:30 · SOUND ON</span></span
             ></span
           >
         </button>
         <div class="film-footnote">
           <span
-            >Live plugin footage. Discord surroundings recreated for the film.</span
-          ><a href="assets/wrkcord-workflow-v4-vertical.mp4"
+            >Live plugin footage. Discord surroundings recreated for the
+            film.</span
+          ><a href="assets/wrkcord-features-v5-vertical.mp4"
             >Get the vertical cut</a
-          ><a href="assets/wrkcord-demo-v2.mp4">Detailed walkthrough</a>
+          ><a href="assets/wrkcord-workflow-v4.mp4">30-second workflow demo</a>
         </div>
       </section>
+      <!-- feature-tour-index:start -->
+      <details class="tour-index">
+        <summary>Explore every feature</summary>
+        <div class="tour-chapters">
+          <button
+            class="tour-chapter watch-film"
+            data-time="0"
+            aria-label="Watch workspace at 00:00"
+          >
+            <time>00:00</time><span>Your workspace. Inside Discord.</span
+            ><small
+              >Floating launcher + shortcut · Isolated editor · minimize to chat
+              · Import code blocks from messages</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="4"
+            aria-label="Watch editor at 00:04"
+          >
+            <time>00:04</time><span>A proper code editor.</span
+            ><small
+              >Tabs · multicursor · folding · JS/TS completion + diagnostics ·
+              Formatting · command palette</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="10"
+            aria-label="Watch files at 00:10"
+          >
+            <time>00:10</time><span>Work with real files.</span
+            ><small
+              >Create folders/files · rename · Project search + ignore rules ·
+              Revision-checked saves · compare disk</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="15"
+            aria-label="Watch recovery at 00:15"
+          >
+            <time>00:15</time><span>Pick up where you left off.</span
+            ><small
+              >Local draft journal · Private buffer recovery · Delete + restore
+              without overwriting</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="19"
+            aria-label="Watch git at 00:19"
+          >
+            <time>00:19</time><span>Git, without leaving the room.</span
+            ><small
+              >Status · diff · stage / unstage · Commits · branches · stash ·
+              Fetch · fast-forward pull · push</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="25"
+            aria-label="Watch terminal at 00:25"
+          >
+            <time>00:25</time><span>A real private terminal.</span
+            ><small
+              >Native PTY + resizing · Bounded scrollback · Terminal closes when
+              you leave its panel</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="29"
+            aria-label="Watch tasks at 00:29"
+          >
+            <time>00:29</time><span>Run, test, and keep the result.</span
+            ><small
+              >Project task configuration · Explicit commands + arguments ·
+              Cancel · time limits · result export</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="34"
+            aria-label="Watch isolation at 00:34"
+          >
+            <time>00:34</time><span>Run a frozen snapshot.</span
+            ><small
+              >No network · restricted resources · Read-only root · dropped
+              capabilities · Uses an already installed image</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="38"
+            aria-label="Watch debug at 00:38"
+          >
+            <time>00:38</time><span>Find out what happened.</span
+            ><small
+              >Breakpoints · pause · stepping · Stack frames + scope inspection
+              · Evaluate expressions</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="43"
+            aria-label="Watch preview at 00:43"
+          >
+            <time>00:43</time><span>See what you are building.</span
+            ><small
+              >Isolated static preview · No Discord or companion credentials ·
+              Expiring preview · network disabled</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="48"
+            aria-label="Watch api at 00:48"
+          >
+            <time>00:48</time><span>Make the request. See the response.</span
+            ><small
+              >HTTP methods · headers · body · Inspect status + response ·
+              Requests stay under your control</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="52"
+            aria-label="Watch database at 00:52"
+          >
+            <time>00:52</time><span>Look inside your data.</span
+            ><small
+              >List tables · Inspect up to 100 rows · Read-only access</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="56"
+            aria-label="Watch notes at 00:56"
+          >
+            <time>00:56</time><span>Keep the plan with the project.</span
+            ><small
+              >Project notes · To do · doing · done · Saved by your local
+              companion</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="60"
+            aria-label="Watch languages at 01:00"
+          >
+            <time>01:00</time><span>Bring your language tools.</span
+            ><small
+              >Completion + diagnostics · Hover + formatting · External stdio
+              LSP · open files</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="64"
+            aria-label="Watch collaboration at 01:04"
+          >
+            <time>01:04</time><span>Build together. Live.</span
+            ><small
+              >Shared edits + cursors · follow · Owner · editor · reviewer ·
+              viewer · Reconnect · revoke access</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="70"
+            aria-label="Watch review at 01:10"
+          >
+            <time>01:10</time><span>Review code in context.</span
+            ><small
+              >Revision-anchored comments · Complete-file replacement proposals
+              · Resolve reviews · immutable checkpoints</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="75"
+            aria-label="Watch handoff at 01:15"
+          >
+            <time>01:15</time><span>Make the handoff count.</span
+            ><small
+              >Handoff draft with open questions · Checkpoint JSON export ·
+              Explicit local apply + conflict checks</small
+            >
+          </button>
+          <button
+            class="tour-chapter watch-film"
+            data-time="79"
+            aria-label="Watch sharing at 01:19"
+          >
+            <time>01:19</time><span>Share more than a screenshot.</span
+            ><small
+              >Discord code blocks · JSON export · Snippets · snapshots ·
+              patches · run results · Expiring links · revocation · secret
+              checks</small
+            >
+          </button>
+        </div>
+        <p class="tour-inventory">
+          <a
+            href="https://github.com/ll2Rawll/WrkCord/blob/main/docs/FEATURES.md"
+            >Read the full implementation inventory</a
+          >
+        </p>
+      </details>
+      <!-- feature-tour-index:end -->
       <section class="details section">
         <div class="details-heading">
           <div class="eyebrow">MORE THAN A TEXT BOX</div>
@@ -370,22 +588,28 @@ npm run companion -- --root /path/to/project</code></pre>
         Close <span aria-hidden="true">×</span></button
       ><video
         id="trailer"
-        data-wide="assets/wrkcord-workflow-v4.mp4"
-        data-vertical="assets/wrkcord-workflow-v4-vertical.mp4"
+        data-wide="assets/wrkcord-features-v5.mp4"
+        data-vertical="assets/wrkcord-features-v5-vertical.mp4"
         controls
         playsinline
         preload="none"
-        poster="assets/trailer-workflow-v4-poster.webp"
+        poster="assets/feature-tour-v5-poster.webp"
       >
-        <source src="assets/wrkcord-workflow-v4.mp4" type="video/mp4" />
+        <source src="assets/wrkcord-features-v5.mp4" type="video/mp4" />
         <track
           kind="captions"
-          src="assets/workflow-v4.vtt"
+          src="assets/features-v5.vtt"
           srclang="en"
           label="English descriptions"
         />
+        <track
+          kind="chapters"
+          src="assets/features-v5-chapters.vtt"
+          srclang="en"
+          label="Feature chapters"
+        />
         Your browser does not support embedded video.
-        <a href="assets/wrkcord-workflow-v4.mp4">Download the trailer</a>.
+        <a href="assets/wrkcord-features-v5.mp4">Download the trailer</a>.
       </video>
     </dialog>
     <div

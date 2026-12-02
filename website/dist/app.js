@@ -85,6 +85,12 @@ document.querySelectorAll(".watch-film").forEach((button) =>
       : video.dataset.wide;
     if (video.currentSrc !== new URL(source, location.href).href)
       video.src = source;
+    const start = Number(button.dataset.time || 0);
+    const seek = () => {
+      video.currentTime = start;
+    };
+    if (video.readyState >= 1) seek();
+    else video.addEventListener("loadedmetadata", seek, { once: true });
     dialog.showModal();
     document.body.style.overflow = "hidden";
     video.play().catch(() => {});
